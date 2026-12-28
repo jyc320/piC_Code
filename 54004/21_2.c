@@ -12,8 +12,7 @@ struct node {
 };
 
 struct node *insert(struct node *list, int number, char name[], int on) {
-    struct node *new;
-    new = malloc(sizeof(struct node));
+    struct node *new = malloc(sizeof(struct node));
     if (new != NULL) {
         new -> number = number;
         strcpy(new -> name, name);
