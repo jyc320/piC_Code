@@ -16,13 +16,15 @@ int main(void) {
 
     while (1) {
         printf("\nInput base (d/b/o/h, Enter to exit): ");
-        if (!fgets(s, SIZE, stdin) || s[0] == '\n')
+        if (!fgets(s, SIZE, stdin) || s[0] == '\n') {
             break;
+        }
         in = s[0];
 
         printf("Output base (d/b/o/h, Enter to exit): ");
-        if (!fgets(s, SIZE, stdin) || s[0] == '\n')
+        if (!fgets(s, SIZE, stdin) || s[0] == '\n') {
             break;
+        }
         out = s[0];
 
         const char *a = strchr(types, in);
@@ -37,22 +39,25 @@ int main(void) {
         int ob = bases[b - types];
 
         printf("Number (Enter to exit): ");
-        if (!fgets(s, SIZE, stdin) || s[0] == '\n')
+        if (!fgets(s, SIZE, stdin) || s[0] == '\n') {
             break;
+        }
 
         s[strcspn(s, "\n")] = '\0';
 
         char *p = s;
         int negative = (*p == '-');
 
-        if (*p == '-' || *p == '+')
+        if (*p == '-' || *p == '+') {
             ++p;
+        }
 
         char *dot = strchr(p, '.');
         size_t fractional = dot ? strlen(dot + 1) : 0;
 
-        if (dot)
+        if (dot) {
             memmove(dot, dot + 1, fractional + 1);
+        }
 
         if (!*p || mpz_set_str(n, p, ib) != 0) {
             puts("Invalid number");
@@ -62,8 +67,9 @@ int main(void) {
         mpz_ui_pow_ui(den, ib, fractional);
         mpz_tdiv_qr(q, rem, n, den);
 
-        if (negative && mpz_sgn(n))
+        if (negative && mpz_sgn(n)) {
             putchar('-');
+        }
 
         printf("Result: ");
         mpz_out_str(stdout, ob, q);
@@ -78,11 +84,12 @@ int main(void) {
                 putchar(digits[mpz_get_ui(q)]);
             }
 
-            if (mpz_sgn(rem))
+            if (mpz_sgn(rem)) {
                 printf("... (truncated)");
+            }
         }
 
-        putchar('\n');
+        puts("");
     }
 
     mpz_clears(n, den, q, rem, NULL);
